@@ -1,13 +1,9 @@
 import React from 'react';
+import Login from './pages/Login.jsx';
 
 // Main application component
 function App() {
-    return (
-        <main>
-            <h1>Smart Ambulance Crew Interface</h1>
-            <p>Emergency Medical Services</p>
-        </main>
-    );
+    return <Login />;
 }
 
 export default App;
