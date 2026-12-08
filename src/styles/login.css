@@ -96,3 +96,33 @@
     color: var(--secondary-text);
     margin: 4px 0;
 }
+
+/* Password visibility */
+.password-field {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.password-field input {
+    padding-right: 52px;
+    margin-bottom: 0;
+}
+
+.login-form .password-toggle {
+    position: absolute;
+    top: 0;
+    right: 4px;
+    width: 44px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: var(--secondary-text);
+    border: none;
+}
+
+.login-form .password-toggle:hover {
+    background: transparent;
+    color: var(--navy);
+}
