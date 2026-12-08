@@ -5,6 +5,8 @@ import './styles/sidebar.css';
 import './styles/layout.css';
 import Dashboard from './pages/Dashboard.jsx';
 import './styles/dashboard.css';
+import RecordPatient from './pages/RecordPatient.jsx';
+import './styles/record.css';
 
 // Main application component
 function App() {
@@ -44,11 +46,22 @@ function App() {
             />
 
             <main className="main-content">
-    {activePage === 'dashboard' ? (
+
+   
+    {activePage === 'dashboard' && (
         <Dashboard onNavigate={setActivePage} />
-    ) : (
+    )}
+
+    {activePage === 'record' && (
+        <RecordPatient
+            onCancel={() => setActivePage('dashboard')}
+        />
+    )}
+
+    {activePage !== 'dashboard' && activePage !== 'record' && (
         <h1>{pageTitles[activePage]}</h1>
     )}
+
 </main>
         </div>
     );

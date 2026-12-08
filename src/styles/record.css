@@ -1,0 +1,222 @@
+/* Record patient page header */
+.record-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.record-header h1 {
+    margin: 0;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: var(--surface);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.back-button:hover {
+    background: #E2E8F0;
+}
+
+/* Patient information panels */
+.form-panel {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    margin: 0 0 24px;
+}
+
+.form-panel legend {
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 600;
+    padding: 0 10px;
+}
+
+/* Patient details layout */
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.details-grid > label {
+    grid-column: span 3;
+}
+
+.details-grid .name-field {
+    grid-column: span 3;
+}
+
+.details-grid .age-field {
+    grid-column: span 1;
+}
+
+.details-grid .gender-field {
+    grid-column: span 2;
+}
+
+/* Vital signs layout */
+.vitals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Form labels and inputs */
+.form-panel label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-panel label span {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.field-control {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+textarea.field-control {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.field-control:focus {
+    border-color: var(--primary);
+}
+
+/* Incomplete and uncertain fields */
+.field-control.field-incomplete {
+    background: #FEF2F2;
+    border: 2px solid var(--danger);
+}
+
+.field-control.field-uncertain {
+    background: #FFFBEB;
+    border: 2px solid var(--warning);
+}
+
+/* Incomplete information controls */
+.information-status {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.marking-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.marking-toggle input {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.marking-help {
+    background: #F0F3F6;
+    border-left: 4px solid var(--primary);
+    padding: 16px;
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.marking-help p {
+    margin: 4px 0;
+}
+
+.marking-help p:nth-child(2) {
+    color: var(--danger);
+}
+
+.marking-help p:nth-child(3) {
+    color: var(--warning);
+}
+
+/* Form action buttons */
+.record-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    padding-bottom: 24px;
+}
+
+.cancel-button,
+.save-button {
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.cancel-button {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.cancel-button:hover {
+    background: #E2E8F0;
+}
+
+.save-button {
+    background: var(--primary);
+    color: white;
+    border: 1px solid var(--primary);
+}
+
+.save-button:hover {
+    background: var(--navy);
+}
+
+/* Responsive form layout */
+@media (max-width: 1000px) {
+    .vitals-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .details-grid,
+    .vitals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .details-grid > label,
+    .details-grid .name-field,
+    .details-grid .age-field,
+    .details-grid .gender-field {
+        grid-column: span 1;
+    }
+
+    .record-actions {
+        flex-direction: column;
+    }
+}
