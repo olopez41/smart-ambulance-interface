@@ -24,6 +24,10 @@ function RecordPatient({ onCancel, onSave }) {
     const [markingMode, setMarkingMode] = useState(false);
     const [markedFields, setMarkedFields] = useState({});
 
+    // Confirmation dialog states
+    const [showDiscard, setShowDiscard] = useState(false);
+    const [savedRecord, setSavedRecord] = useState(null);
+
     // Mark or unmark a patient field
     function markField(field) {
         if (!markingMode) return;
@@ -50,45 +54,45 @@ function RecordPatient({ onCancel, onSave }) {
             [field]: value
         }));
     }
-    
-    
-    // Save patient information
-function handleSave() {
-    const fields = {};
 
-    // Store each field and its information status
-    Object.keys(values).forEach(field => {
-        const value = values[field].trim();
+    // Prepare patient information for saving
+    function handleSave() {
+        const fields = {};
 
-        fields[field] = {
-            value: value,
-            status: !value
-                ? 'incomplete'
-                : markedFields[field]
-                    ? 'uncertain'
-                    : 'complete'
+        // Store each field and its information status
+        Object.keys(values).forEach(field => {
+            const value = values[field].trim();
+
+            fields[field] = {
+                value: value,
+                status: !value
+                    ? 'incomplete'
+                    : markedFields[field]
+                        ? 'uncertain'
+                        : 'complete'
+            };
+        });
+
+        // Create the patient record
+        const patientRecord = {
+            id: crypto.randomUUID(),
+            createdAt: new Date().toISOString(),
+            lastUpdated: new Date().toISOString(),
+            status: 'In Transport',
+            fields: fields
         };
-    });
 
-    // Create the patient record
-    const patientRecord = {
-        id: crypto.randomUUID(),
-        createdAt: new Date().toISOString(),
-        lastUpdated: new Date().toISOString(),
-        status: 'In Transport',
-        fields: fields
-    };
-
-    onSave(patientRecord);
-}
+        setSavedRecord(patientRecord);
+    }
 
     return (
         <div className="record-page">
 
+            {/* Page header */}
             <header className="record-header">
                 <button
                     className="back-button"
-                    onClick={onCancel}
+                    onClick={() => setShowDiscard(true)}
                     aria-label="Back to dashboard"
                     type="button"
                 >
@@ -284,26 +288,99 @@ function handleSave() {
                     </div>
                 )}
             </section>
-            
-            
-            {/* Form action buttons */}
-<div className="record-actions">
-    <button
-        className="cancel-button"
-        type="button"
-        onClick={onCancel}
-    >
-        Cancel
-    </button>
 
-   <button
-    className="save-button"
-    type="button"
-    onClick={handleSave}
->
-    Save Patient Record
-</button>
-</div>
+            {/* Form action buttons */}
+            <div className="record-actions">
+                <button
+                    className="cancel-button"
+                    type="button"
+                    onClick={() => setShowDiscard(true)}
+                >
+                    Cancel
+                </button>
+
+                <button
+                    className="save-button"
+                    type="button"
+                    onClick={handleSave}
+                >
+                    Save Patient Record
+                </button>
+            </div>
+
+            {/* Discard confirmation */}
+            {showDiscard && (
+                <div className="modal-overlay">
+                    <div
+                        className="confirmation-modal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Discard patient record"
+                    >
+                        <h2>Discard Patient Record?</h2>
+
+                        <p>
+                            Any unsaved patient information will be lost.
+                            Are you sure you want to continue?
+                        </p>
+
+                        <div className="modal-actions">
+                            <button
+                                className="cancel-button"
+                                type="button"
+                                onClick={() => setShowDiscard(false)}
+                            >
+                                Continue Editing
+                            </button>
+
+                            <button
+                                className="discard-button"
+                                type="button"
+                                onClick={onCancel}
+                            >
+                                Discard Record
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Save confirmation */}
+            {savedRecord && (
+                <div className="modal-overlay">
+                    <div
+                        className="confirmation-modal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Confirm patient record"
+                    >
+                        <h2>Confirm Patient Record</h2>
+
+                        <p>
+                            Patient information is ready to be saved.
+                            Please confirm to complete the record.
+                        </p>
+
+                        <div className="modal-actions">
+                            <button
+                                className="cancel-button"
+                                type="button"
+                                onClick={() => setSavedRecord(null)}
+                            >
+                                Continue Editing
+                            </button>
+
+                            <button
+                                className="save-button"
+                                type="button"
+                                onClick={() => onSave(savedRecord)}
+                            >
+                                Confirm and Save
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
 
         </div>
     );

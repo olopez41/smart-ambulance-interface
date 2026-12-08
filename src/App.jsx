@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from 'react';
+
+
 import Login from './pages/Login.jsx';
 import Sidebar from './components/Sidebar.jsx';
+import Dashboard from './pages/Dashboard.jsx';
+import RecordPatient from './pages/RecordPatient.jsx';
+import UpdatePatient from './pages/UpdatePatient.jsx';
 import './styles/sidebar.css';
 import './styles/layout.css';
-import Dashboard from './pages/Dashboard.jsx';
 import './styles/dashboard.css';
-import RecordPatient from './pages/RecordPatient.jsx';
 import './styles/record.css';
+import './styles/update.css';
 
 // Main application component
 function App() {
@@ -16,22 +20,22 @@ function App() {
     const [activePage, setActivePage] = useState('dashboard');
 
     // Load saved patient records
-const [patientRecords, setPatientRecords] = useState(() => {
-    try {
-        const savedRecords = localStorage.getItem('patientRecords');
-        return savedRecords ? JSON.parse(savedRecords) : [];
-    } catch {
-        return [];
-    }
-});
+    const [patientRecords, setPatientRecords] = useState(() => {
+        try {
+            const savedRecords = localStorage.getItem('patientRecords');
+            return savedRecords ? JSON.parse(savedRecords) : [];
+        } catch {
+            return [];
+        }
+    });
 
-// Store patient records when changes occur
-useEffect(() => {
-    localStorage.setItem(
-        'patientRecords',
-        JSON.stringify(patientRecords)
-    );
-}, [patientRecords]);
+    // Store patient records when changes occur
+    useEffect(() => {
+        localStorage.setItem(
+            'patientRecords',
+            JSON.stringify(patientRecords)
+        );
+    }, [patientRecords]);
 
     // Page titles
     const pageTitles = {
@@ -43,14 +47,37 @@ useEffect(() => {
     };
 
     // Add a new patient record
-function handleSavePatient(patientRecord) {
-    setPatientRecords(current => [
-        patientRecord,
-        ...current
-    ]);
+    function handleSavePatient(patientRecord) {
+        setPatientRecords(current => {
+            const nextNumber = Math.max(
+                0,
+                ...current.map(patient =>
+                    Number(patient.patientId?.replace('EMS-', '')) || 0
+                )
+            ) + 1;
 
-    setActivePage('dashboard');
-}
+            return [
+                {
+                    ...patientRecord,
+                    patientId: `EMS-${String(nextNumber).padStart(4, '0')}`
+                },
+                ...current
+            ];
+        });
+
+        setActivePage('dashboard');
+    }
+
+    // Update an existing patient record
+    function handleUpdatePatient(updatedRecord) {
+        setPatientRecords(current =>
+            current.map(patient =>
+                patient.id === updatedRecord.id
+                    ? updatedRecord
+                    : patient
+            )
+        );
+    }
 
     // Sign out and reset navigation
     function handleLogout() {
@@ -75,26 +102,38 @@ function handleSavePatient(patientRecord) {
 
             <main className="main-content">
 
-   
-    {activePage === 'dashboard' && (
-        <Dashboard
-    onNavigate={setActivePage}
-    patientRecords={patientRecords}
-/>
-    )}
+                {/* Dashboard */}
+                {activePage === 'dashboard' && (
+                    <Dashboard
+                        onNavigate={setActivePage}
+                        patientRecords={patientRecords}
+                    />
+                )}
 
-    {activePage === 'record' && (
-    <RecordPatient
-        onCancel={() => setActivePage('dashboard')}
-        onSave={handleSavePatient}
-    />
-)}
+                {/* Record patient information */}
+                {activePage === 'record' && (
+                    <RecordPatient
+                        onCancel={() => setActivePage('dashboard')}
+                        onSave={handleSavePatient}
+                    />
+                )}
 
-    {activePage !== 'dashboard' && activePage !== 'record' && (
-        <h1>{pageTitles[activePage]}</h1>
-    )}
+                {/* Update patient information */}
+                {activePage === 'update' && (
+                    <UpdatePatient
+                        patientRecords={patientRecords}
+                        onBack={() => setActivePage('dashboard')}
+                        onUpdate={handleUpdatePatient}
+                    />
+                )}
 
-</main>
+                {/* Remaining pages */}
+                {(activePage === 'history' || activePage === 'handoff') && (
+                    <h1>{pageTitles[activePage]}</h1>
+                )}
+
+            </main>
+
         </div>
     );
 }
