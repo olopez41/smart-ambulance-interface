@@ -1,12 +1,27 @@
 import React, { useState } from 'react';
-import { Cross, Eye, EyeOff } from 'lucide-react';
+import { Cross, Eye, EyeOff, CircleAlert } from 'lucide-react';
 import '../styles/login.css';
 
 // EMS crew login screen
-function Login() {
+function Login({ onLogin }) {
 
-    // Control password visibility
+    // Login states
+    const [username, setUsername] = useState('');
+    const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
+    const [error, setError] = useState('');
+
+    // Check demo credentials
+    function handleLogin(event) {
+        event.preventDefault();
+
+        if (username.trim() === 'emt' && password === 'demo123') {
+            setError('');
+            onLogin();
+        } else {
+            setError('Incorrect username or password. Please try again.');
+        }
+    }
 
     return (
         <main className="login-page">
@@ -28,13 +43,15 @@ function Login() {
                 </header>
 
                 {/* Login form */}
-                <form className="login-form">
+                <form className="login-form" onSubmit={handleLogin}>
                     <label htmlFor="username">Username</label>
                     <input
                         type="text"
                         id="username"
                         placeholder="Enter username"
                         autoComplete="username"
+                        value={username}
+                        onChange={(event) => setUsername(event.target.value)}
                         required
                     />
 
@@ -47,6 +64,8 @@ function Login() {
                             id="password"
                             placeholder="Enter password"
                             autoComplete="current-password"
+                            value={password}
+                            onChange={(event) => setPassword(event.target.value)}
                             required
                         />
 
@@ -59,6 +78,14 @@ function Login() {
                             {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                         </button>
                     </div>
+
+                    {/* Login error message */}
+                    {error && (
+                        <div className="login-error" role="alert">
+                            <CircleAlert size={18} aria-hidden="true" />
+                            <span>{error}</span>
+                        </div>
+                    )}
 
                     <button type="submit">Sign in</button>
                 </form>
