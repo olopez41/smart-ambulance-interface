@@ -195,3 +195,24 @@
     color: var(--secondary-text);
     padding: 36px 20px;
 }
+
+
+
+/* Patient status indicators */
+.patient-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-transport {
+    background: #E8F1FA;
+    color: var(--primary);
+}
+
+.status-completed {
+    background: #E8F5E9;
+    color: var(--success);
+}

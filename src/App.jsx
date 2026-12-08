@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Login from './pages/Login.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import './styles/sidebar.css';
@@ -15,6 +15,24 @@ function App() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [activePage, setActivePage] = useState('dashboard');
 
+    // Load saved patient records
+const [patientRecords, setPatientRecords] = useState(() => {
+    try {
+        const savedRecords = localStorage.getItem('patientRecords');
+        return savedRecords ? JSON.parse(savedRecords) : [];
+    } catch {
+        return [];
+    }
+});
+
+// Store patient records when changes occur
+useEffect(() => {
+    localStorage.setItem(
+        'patientRecords',
+        JSON.stringify(patientRecords)
+    );
+}, [patientRecords]);
+
     // Page titles
     const pageTitles = {
         dashboard: 'Dashboard',
@@ -23,6 +41,16 @@ function App() {
         history: 'Patient History',
         handoff: 'Hospital Handoff'
     };
+
+    // Add a new patient record
+function handleSavePatient(patientRecord) {
+    setPatientRecords(current => [
+        patientRecord,
+        ...current
+    ]);
+
+    setActivePage('dashboard');
+}
 
     // Sign out and reset navigation
     function handleLogout() {
@@ -49,14 +77,18 @@ function App() {
 
    
     {activePage === 'dashboard' && (
-        <Dashboard onNavigate={setActivePage} />
+        <Dashboard
+    onNavigate={setActivePage}
+    patientRecords={patientRecords}
+/>
     )}
 
     {activePage === 'record' && (
-        <RecordPatient
-            onCancel={() => setActivePage('dashboard')}
-        />
-    )}
+    <RecordPatient
+        onCancel={() => setActivePage('dashboard')}
+        onSave={handleSavePatient}
+    />
+)}
 
     {activePage !== 'dashboard' && activePage !== 'record' && (
         <h1>{pageTitles[activePage]}</h1>

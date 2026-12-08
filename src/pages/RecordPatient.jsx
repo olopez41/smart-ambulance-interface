@@ -50,6 +50,37 @@ function RecordPatient({ onCancel, onSave }) {
             [field]: value
         }));
     }
+    
+    
+    // Save patient information
+function handleSave() {
+    const fields = {};
+
+    // Store each field and its information status
+    Object.keys(values).forEach(field => {
+        const value = values[field].trim();
+
+        fields[field] = {
+            value: value,
+            status: !value
+                ? 'incomplete'
+                : markedFields[field]
+                    ? 'uncertain'
+                    : 'complete'
+        };
+    });
+
+    // Create the patient record
+    const patientRecord = {
+        id: crypto.randomUUID(),
+        createdAt: new Date().toISOString(),
+        lastUpdated: new Date().toISOString(),
+        status: 'In Transport',
+        fields: fields
+    };
+
+    onSave(patientRecord);
+}
 
     return (
         <div className="record-page">
@@ -265,12 +296,13 @@ function RecordPatient({ onCancel, onSave }) {
         Cancel
     </button>
 
-    <button
-        className="save-button"
-        type="button"
-    >
-        Save Patient Record
-    </button>
+   <button
+    className="save-button"
+    type="button"
+    onClick={handleSave}
+>
+    Save Patient Record
+</button>
 </div>
 
         </div>
