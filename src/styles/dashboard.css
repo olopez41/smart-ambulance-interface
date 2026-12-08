@@ -1,0 +1,197 @@
+/* Dashboard header */
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.dashboard-header h1 {
+    margin: 0 0 4px;
+}
+
+.dashboard-header p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--secondary-text);
+}
+
+/* Unit status */
+.unit-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--success);
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background-color: var(--success);
+    border-radius: 50%;
+}
+
+/* Patient statistics */
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.stat-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    color: var(--primary);
+}
+
+.stat-card p {
+    font-size: 14px;
+    color: var(--secondary-text);
+    margin: 12px 0 4px;
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    margin: 0;
+}
+
+.stat-warning {
+    color: var(--warning);
+}
+
+.stat-success {
+    color: var(--success);
+}
+
+/* Tablet layout */
+@media (max-width: 1100px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Patient management section */
+.dashboard-actions {
+    margin-top: 28px;
+}
+
+.dashboard-actions h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0 0 16px;
+}
+
+/* Patient action grid */
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Patient action buttons */
+.action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 140px;
+    padding: 24px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--primary);
+}
+
+.action-card span {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    text-align: center;
+}
+
+.action-card:hover {
+    background-color: #E8EFF5;
+    border-color: var(--primary);
+}
+
+.action-card:active {
+    background-color: #DCE7F0;
+}
+
+/* Smaller screens */
+@media (max-width: 650px) {
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Recent patients section */
+.recent-patients {
+    margin-top: 28px;
+}
+
+.recent-patients h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0 0 16px;
+}
+
+/* Patient table */
+.patient-table-container {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow-x: auto;
+}
+
+.patient-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.patient-table th {
+    background-color: #E2E8F0;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.patient-table td {
+    padding: 16px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.patient-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Empty patient table */
+.patient-table .empty-table {
+    text-align: center;
+    color: var(--secondary-text);
+    padding: 36px 20px;
+}

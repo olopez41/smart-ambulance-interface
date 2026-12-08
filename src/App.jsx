@@ -3,6 +3,8 @@ import Login from './pages/Login.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import './styles/sidebar.css';
 import './styles/layout.css';
+import Dashboard from './pages/Dashboard.jsx';
+import './styles/dashboard.css';
 
 // Main application component
 function App() {
@@ -42,9 +44,12 @@ function App() {
             />
 
             <main className="main-content">
-                <h1>{pageTitles[activePage]}</h1>
-            </main>
-
+    {activePage === 'dashboard' ? (
+        <Dashboard onNavigate={setActivePage} />
+    ) : (
+        <h1>{pageTitles[activePage]}</h1>
+    )}
+</main>
         </div>
     );
 }
