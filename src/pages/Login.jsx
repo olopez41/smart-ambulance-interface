@@ -1,4 +1,6 @@
 import React from 'react';
+import { Cross } from 'lucide-react';
+import '../styles/login.css';
 
 // EMS crew login screen
 function Login() {
@@ -7,7 +9,9 @@ function Login() {
             <section className="login-panel">
 
                 <header className="login-header">
-                    <span className="medical-symbol">+</span>
+                   <div className="medical-symbol">
+    <Cross size={40} fill="currentColor" strokeWidth={1.5} aria-hidden="true" />
+</div>
                     <p>EMERGENCY MEDICAL SERVICES</p>
                     <h1>Smart Ambulance Crew Interface</h1>
                     <p>Unit A-12 | Crew Access</p>
