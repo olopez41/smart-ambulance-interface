@@ -1,0 +1,21 @@
+/* Main application layout */
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--background);
+}
+
+/* Main content area */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+}
+
+/* Page heading */
+.main-content h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0 0 24px;
+}
