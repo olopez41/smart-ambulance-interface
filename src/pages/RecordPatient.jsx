@@ -307,6 +307,9 @@ function RecordPatient({ onCancel, onSave }) {
                     className="save-button"
                     type="button"
                     onClick={handleSave}
+                    //Check if the record can be saved. Uses the canSave variable calculation
+                    //I added earlier 
+                    disabled={!canSave}
                 >
                     Save Patient Record
                 </button>

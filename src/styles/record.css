@@ -192,8 +192,16 @@ textarea.field-control {
     border: 1px solid var(--primary);
 }
 
-.save-button:hover {
+/*Changing save button to be more responsive
+Based on if user can save or not (logic in RecordPatient.jsx)
+*/
+.save-button:not(:disabled):hover{
     background: var(--navy);
+}
+/*Similar button change if the button can't be clicked, conveys that info to the user*/
+.save-button:disabled{
+    opacity: 0.2;
+    cursor: not-allowed;
 }
 
 /* Responsive form layout */
