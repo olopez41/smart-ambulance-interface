@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-
+// Application pages and components
 import Login from './pages/Login.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import Dashboard from './pages/Dashboard.jsx';
@@ -11,6 +11,7 @@ import './styles/layout.css';
 import './styles/dashboard.css';
 import './styles/record.css';
 import './styles/update.css';
+import './styles/history.css';
 
 // Main application component
 function App() {
@@ -36,15 +37,6 @@ function App() {
             JSON.stringify(patientRecords)
         );
     }, [patientRecords]);
-
-    // Page titles
-    const pageTitles = {
-        dashboard: 'Dashboard',
-        record: 'Record Patient Information',
-        update: 'Update Patient Information',
-        history: 'Patient History',
-        handoff: 'Hospital Handoff'
-    };
 
     // Add a new patient record
     function handleSavePatient(patientRecord) {
@@ -127,9 +119,17 @@ function App() {
                     />
                 )}
 
-                {/* Remaining pages */}
-                {(activePage === 'history' || activePage === 'handoff') && (
-                    <h1>{pageTitles[activePage]}</h1>
+                {/* Patient history */}
+                {activePage === 'history' && (
+                    <PatientHistory
+                        patientRecords={patientRecords}
+                        onBack={() => setActivePage('dashboard')}
+                    />
+                )}
+
+                {/* Hospital handoff */}
+                {activePage === 'handoff' && (
+                    <h1>Hospital Handoff</h1>
                 )}
 
             </main>

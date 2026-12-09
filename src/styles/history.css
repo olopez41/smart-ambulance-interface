@@ -1,0 +1,171 @@
+/* Patient history table */
+.history-table-container {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.history-table th {
+    background: #E2E8F0;
+    color: var(--navy);
+    padding: 16px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.history-table td {
+    padding: 18px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.history-table tbody tr:hover {
+    background: #F0F3F6;
+}
+
+.history-table tbody tr.history-selected {
+    background: #E8F1FA;
+}
+
+.history-patient-button {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-weight: 600;
+    text-align: left;
+    min-height: 44px;
+    padding: 0;
+}
+
+.history-patient-button:hover {
+    text-decoration: underline;
+}
+
+/* Patient condition indicators */
+.condition-label {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.condition-stable,
+.condition-completed {
+    background: #E8F5E9;
+    color: var(--success);
+}
+
+.condition-unstable {
+    background: #FFFBEB;
+    color: var(--warning);
+}
+
+.condition-critical {
+    background: #FEF2F2;
+    color: var(--danger);
+}
+
+.condition-unknown {
+    background: #E2E8F0;
+    color: var(--secondary-text);
+}
+
+/* View details button */
+.history-details-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Patient details dialog */
+.history-details-modal {
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.history-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.history-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+
+.history-detail strong {
+    font-size: 13px;
+    color: var(--secondary-text);
+}
+
+.history-detail span {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.detail-incomplete {
+    color: var(--danger);
+}
+
+.detail-uncertain {
+    color: var(--warning);
+}
+
+.history-timestamp {
+    font-size: 13px;
+    color: var(--secondary-text);
+}
+
+.history-handoff {
+    padding: 20px;
+    background: #E8F5E9;
+    border-left: 4px solid var(--success);
+    margin-bottom: 20px;
+}
+
+.history-handoff h3 {
+    color: var(--success);
+    margin-top: 0;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .history-details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .history-details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Make patient rows selectable */
+.history-table tbody tr {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.history-table tbody tr.history-selected {
+    background: #E8F1FA;
+    box-shadow: inset 4px 0 0 var(--primary);
+}
