@@ -36,11 +36,26 @@
     margin: 0 0 24px;
 }
 
+/*Change to fix the positioning of the Patient Details
+and Vitals text to fit inside the field box
+instead of breaching the border */
+
 .form-panel legend {
     color: var(--navy);
     font-size: 20px;
     font-weight: 600;
     padding: 0 10px;
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 15px;
+}
+
+/*Selects either the details-grid or vitals-grid
+clear: both makes it so the elements don't position themselves
+alongside the heading*/
+.form-panel legend + * {
+    clear: both;
 }
 
 /* Patient details layout */
