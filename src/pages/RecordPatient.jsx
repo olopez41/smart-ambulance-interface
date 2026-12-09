@@ -55,6 +55,10 @@ function RecordPatient({ onCancel, onSave }) {
         }));
     }
 
+    //Adding this to check if Save button can be clicked: If all fields are empty or unmarked, 
+    //User can't click the button -> No completely empty records can be saved
+    const canSave = Object.keys(values).every(field => values[field].trim() !== '' || markedFields[field])
+
     // Prepare patient information for saving
     function handleSave() {
         const fields = {};

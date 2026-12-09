@@ -6,6 +6,8 @@ import Sidebar from './components/Sidebar.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import RecordPatient from './pages/RecordPatient.jsx';
 import UpdatePatient from './pages/UpdatePatient.jsx';
+//Bug, Patient History page wasn't imported which lead to white screen on navigation
+import PatientHistory from './pages/PatientHistory.jsx';
 import './styles/sidebar.css';
 import './styles/layout.css';
 import './styles/dashboard.css';
