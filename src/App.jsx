@@ -8,6 +8,9 @@ import RecordPatient from './pages/RecordPatient.jsx';
 import UpdatePatient from './pages/UpdatePatient.jsx';
 //Bug, Patient History page wasn't imported which lead to white screen on navigation
 import PatientHistory from './pages/PatientHistory.jsx';
+
+import PatientHandoff from './pages/PatientHandoff.jsx';
+
 import './styles/sidebar.css';
 import './styles/layout.css';
 import './styles/dashboard.css';
@@ -131,7 +134,10 @@ function App() {
 
                 {/* Hospital handoff */}
                 {activePage === 'handoff' && (
-                    <h1>Hospital Handoff</h1>
+                    <PatientHandoff
+                        patientRecords={patientRecords}
+                        onBack={() => setActivePage('dashboard')}
+                    />
                 )}
 
             </main>
