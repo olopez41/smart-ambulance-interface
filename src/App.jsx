@@ -17,6 +17,7 @@ import './styles/dashboard.css';
 import './styles/record.css';
 import './styles/update.css';
 import './styles/history.css';
+import './styles/handoff.css';
 
 // Main application component
 function App() {
