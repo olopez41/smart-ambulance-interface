@@ -1,0 +1,21 @@
+/* For handoff page */
+.handoff-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 16px;
+}
+
+
+/* For page header */
+.handoff-header {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.handoff-header h1 {
+    font-size: 28px;
+    color: var(--navy);
+    font-weight: 600;
+}
