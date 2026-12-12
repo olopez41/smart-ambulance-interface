@@ -43,8 +43,8 @@ function PatientHandoff({ patientRecords, onBack }) {
             </header>
             
 
-            //Copied over the interface for patient search from UpdatePatient
-            //uses the same logic and divs
+            {/*//Copied over the interface for patient search from UpdatePatient
+            //uses the same logic and divs*/}
             {/* Patient selection */}
             <section className="handoff-panel">
                 <h2>Select Patient</h2>
@@ -103,6 +103,10 @@ function PatientHandoff({ patientRecords, onBack }) {
             </section>
 
             {/* Patient Information in Handoff Screen */}
+
+           {/* //Added conditional to the patient display
+            //Only renders if a patient was selected */}
+            {selectedPatient && (
             <section className="handoff-panel">
                 <h2>Patient Handoff Information</h2>
 
@@ -118,6 +122,7 @@ function PatientHandoff({ patientRecords, onBack }) {
             </div>
 
             </section>
+            )}
 
             {/* Hospital Transfer Details */}
             <section className="handoff-panel">
