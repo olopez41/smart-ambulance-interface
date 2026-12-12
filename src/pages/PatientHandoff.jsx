@@ -1,8 +1,19 @@
-import React from 'react';
-import { ArrowLeft } from 'lucide-react';
+//Update imports for the search functionality
+import React, {useState}from 'react';
+import { ArrowLeft, Search } from 'lucide-react';
 
 // Hospital handoff page
 function PatientHandoff({ patientRecords, onBack }) {
+    //statevariables, same as used in Update Patient's search
+    const [query, setQuery] = useState('')
+    //selectedId is null because nothing should be selected on page load
+    const[selectedId, setSelectedId] = useState(null)
+
+    //ONLY display active patients
+    //Can't handoff patients that were already handed off
+    const activeRecords = patientRecords.filter(
+        patient=>patient.status !== 'Handed Off'
+    )
     return (
         <div className="handoff-page">
 
@@ -45,9 +56,9 @@ function PatientHandoff({ patientRecords, onBack }) {
 
                         <select defaultValue="">
                             <option value="">Select Receiving Hospital</option>
-                            <option value="Hospital A">Hospital A</option>
-                            <option value="Hospital B">Hospital B</option>
-                            <option value="Hospital C">Hospital C</option>
+                            <option value="Hospital A">Central Memorial Hospital</option>
+                            <option value="Hospital B">City General Hospital</option>
+                            <option value="Hospital C">Regional Medical Center</option>
                         </select>
                     </label>
                 </div>
