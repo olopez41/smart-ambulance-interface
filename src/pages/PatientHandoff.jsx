@@ -26,7 +26,7 @@ function PatientHandoff({ patientRecords, onBack }) {
 
     //Reusing same logic
     const selectedPatient=activeRecords.find(patient=>patient.id === selectedId);
-    
+
     return (
         <div className="handoff-page">
 
@@ -41,6 +41,66 @@ function PatientHandoff({ patientRecords, onBack }) {
 
                 <h1>Hospital Handoff</h1>
             </header>
+            
+
+            //Copied over the interface for patient search from UpdatePatient
+            //uses the same logic and divs
+            {/* Patient selection */}
+            <section className="handoff-panel">
+                <h2>Select Patient</h2>
+
+                <div className="patient-search">
+                    <Search size={20} />
+
+                    <input
+                        type="search"
+                        aria-label="Search patient name or ID"
+                        placeholder="Search patient name or ID"
+                        value={query}
+                        onChange={e => setQuery(e.target.value)}
+                    />
+                </div>
+
+                <div className="patient-results">
+                    {matchingRecords.length === 0 ? (
+                        <p className="empty-results">
+                            No Active Patient Records Found
+                        </p>
+                    ) : (
+                        matchingRecords.map(patient => (
+                            <label
+                                key={patient.id}
+                                className={`patient-result ${
+                                    selectedId === patient.id
+                                        ? 'selected-patient'
+                                        : ''
+                                }`}
+                            >
+                                <input
+                                    type="radio"
+                                    name="selected-patient"
+                                    checked={selectedId === patient.id}
+                                    onChange={() => setSelectedId(patient.id)}
+                                />
+
+                                <strong>
+                                    {patient.fields?.name?.value || 'Unnamed Patient'}
+                                </strong>
+
+                                <span>
+                                    ID: {patient.patientId || 'Legacy Record'}
+                                </span>
+
+                                <span>
+                                    Last Updated: {
+                                        new Date(patient.lastUpdated).toLocaleString()
+                                    }
+                                </span>
+                            </label>
+                        ))
+                    )}
+                </div>
+            </section>
 
             {/* Patient Information in Handoff Screen */}
             <section className="handoff-panel">
