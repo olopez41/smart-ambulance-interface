@@ -14,6 +14,19 @@ function PatientHandoff({ patientRecords, onBack }) {
     const activeRecords = patientRecords.filter(
         patient=>patient.status !== 'Handed Off'
     )
+
+    //Also same logic in Update Patient
+    //To search by either name or ID
+    const matchingRecords = activeRecords.filter(patient=>{
+        const name = patient.fields?.name?.value || '';
+        const id=patient.patientID ||'';
+        return name.toLowerCase().includes(query.toLowerCase())||
+        id.toLowerCase().includes(query.toLowerCase());
+    });
+
+    //Reusing same logic
+    const selectedPatient=activeRecords.find(patient=>patient.id === selectedId);
+    
     return (
         <div className="handoff-page">
 
