@@ -19,6 +19,7 @@
     font-weight: 700; 
 } 
 
+/* For handoff panels */
 .handoff-panel {
     border: 1px solid var(--border);
     border-radius: 6px;
@@ -37,4 +38,50 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+}
+
+/* For patient information */
+.handoff-information {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.handoff-information p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.handoff-transfer-details {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.handoff-field {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.handoff-field span {
+    width: 120px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.handoff-field select {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    
+    min-height: 40px;
+    max-width: 75%;
+    font-family: inherit;
+
+    font-size: 14px;
+    color: var(--navy);
+
+    width: 500px;
 }
