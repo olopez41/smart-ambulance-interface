@@ -2,20 +2,39 @@
 .handoff-page {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 16px;
+    gap: 24px;
 }
-
 
 /* For page header */
 .handoff-header {
     display: flex;
-    gap: 20px;
+    gap: 16px;
     align-items: center;
 }
 
 .handoff-header h1 {
+    margin: 0;
     font-size: 28px;
     color: var(--navy);
-    font-weight: 600;
+    font-weight: 700; 
+} 
+
+.handoff-panel {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    background-color: #FFFFFF;
+}
+
+.handoff-panel h2 {
+    margin: 0 0 24px;
+    font-size: 20px;
+    color: var(--navy);
+    font-weight: 600; 
+}
+
+.handoff-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
 }
