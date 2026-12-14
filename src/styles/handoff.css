@@ -40,6 +40,22 @@
     gap: 16px;
 }
 
+/*Adjusted css for the handoff details section */
+.handoff-vitals {
+    grid-column: 1 / -1;
+
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+}
+
+.handoff-vitals h3{
+    color: var(--navy);
+    margin-bottom:12px;
+}
+.handoff-vitals p{
+    margin-bottom:8px;
+}
+
 /* For patient information */
 .handoff-information {
     display: flex;

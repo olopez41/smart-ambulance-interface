@@ -19,13 +19,19 @@ function PatientHandoff({ patientRecords, onBack }) {
     //To search by either name or ID
     const matchingRecords = activeRecords.filter(patient=>{
         const name = patient.fields?.name?.value || '';
-        const id=patient.patientID ||'';
+        const id=patient.patientId ||'';
         return name.toLowerCase().includes(query.toLowerCase())||
         id.toLowerCase().includes(query.toLowerCase());
     });
 
     //Reusing same logic
     const selectedPatient=activeRecords.find(patient=>patient.id === selectedId);
+
+    //Reusing DisplayField function from Updaate to display the patient info
+    function displayField(field) {
+        if (!field?.value)return 'Not Recorded';
+        return field.status === 'uncertain'? `${field.value} (Unconfirmed)`:field.value;
+    }
 
     return (
         <div className="handoff-page">
@@ -110,15 +116,26 @@ function PatientHandoff({ patientRecords, onBack }) {
             <section className="handoff-panel">
                 <h2>Patient Handoff Information</h2>
 
+
+            {/*Corrected details section by accurately pulling the patient info*/}
             <div className="handoff-information">
                 <div className="handoff-details">
-                    <p>Patient Name: -</p>
-                    <p>Patient ID: -</p> 
+                    <p>Patient Name: {displayField(selectedPatient.fields?.name)}</p>
+                    <p>Patient ID: {selectedPatient.patientId}</p> 
                 </div>
                     
-                <p>Current Condition: -</p>
-                <p>Latest Vital Signs: -</p>
-                <p>Allergies: -</p>     
+                <p>Current Condition: {displayField(selectedPatient.fields?.currentCondition)}</p>
+                <p>Allergies: {displayField(selectedPatient.fields?.allergies)}</p>  
+                {/*Separate div for the vital signs*/} 
+
+                <div className="handoff-vitals">
+                    <h3>Latest Vital Signs</h3>
+                    <p>Blood Pressure: {displayField(selectedPatient.fields?.bloodPressure)}</p>
+                    <p>Heart Rate: {displayField(selectedPatient.fields?.heartRate)}</p>
+                    <p>Respiratory Rate: {displayField(selectedPatient.fields?.respiratoryRate)}</p>
+                    <p>Oxygen Saturation: {displayField(selectedPatient.fields?.oxygenSaturation)}</p>
+                    <p>Temperature: {displayField(selectedPatient.fields?.temperature)}</p>
+                </div>  
             </div>
 
             </section>
