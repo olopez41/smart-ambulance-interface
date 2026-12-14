@@ -122,10 +122,12 @@ function PatientHandoff({ patientRecords, onBack }) {
                 <div className="handoff-details">
                     <p>Patient Name: {displayField(selectedPatient.fields?.name)}</p>
                     <p>Patient ID: {selectedPatient.patientId}</p> 
-                </div>
+                
                     
                 <p>Current Condition: {displayField(selectedPatient.fields?.currentCondition)}</p>
                 <p>Allergies: {displayField(selectedPatient.fields?.allergies)}</p>  
+
+                </div>
                 {/*Separate div for the vital signs*/} 
 
                 <div className="handoff-vitals">
