@@ -2,12 +2,16 @@
 import React, {useState}from 'react';
 import { ArrowLeft, Search } from 'lucide-react';
 
+
+
 // Hospital handoff page
 function PatientHandoff({ patientRecords, onBack }) {
     //statevariables, same as used in Update Patient's search
     const [query, setQuery] = useState('')
     //selectedId is null because nothing should be selected on page load
     const[selectedId, setSelectedId] = useState(null)
+    //Handoff confirmation tracker
+    const [handoffConfirmed, setHandoffConfirmed] =useState(false);
 
     //ONLY display active patients
     //Can't handoff patients that were already handed off
@@ -26,6 +30,11 @@ function PatientHandoff({ patientRecords, onBack }) {
 
     //Reusing same logic
     const selectedPatient=activeRecords.find(patient=>patient.id === selectedId);
+
+    //Check for uncertain or not recorded patient info in selected patient
+    //Will be used later for button logic
+    const hasIncomplete = Object.values(selectedPatient?.fields || {}
+    ).some(field=>field.status=== 'incomplete'|| field.status=== 'uncertain');
 
     //Reusing DisplayField function from Updaate to display the patient info
     function displayField(field) {
@@ -86,7 +95,10 @@ function PatientHandoff({ patientRecords, onBack }) {
                                     type="radio"
                                     name="selected-patient"
                                     checked={selectedId === patient.id}
-                                    onChange={() => setSelectedId(patient.id)}
+                                    onChange={() => {
+                                        setSelectedId(patient.id);
+                                        setHandoffConfirmed(false);
+                                    }}
                                 />
 
                                 <strong>
@@ -158,8 +170,39 @@ function PatientHandoff({ patientRecords, onBack }) {
                             <option value="Hospital C">Regional Medical Center</option>
                         </select>
                     </label>
+                    {/*Adding the checkboxes for handoff*/}
+                    <div className="handoff-confirmations">
+                        <label className="handoff-checkbox">
+                            <input
+                                type="checkbox"
+                                checked={handoffConfirmed}
+                                onChange={e=> setHandoffConfirmed(e.target.checked)}
+                                disabled={!selectedPatient}
+                            />
+                            Patient and their information has been handed off to staff.
+                        </label>
+                        {/*This checkbox is not checked by the user. It is a marker
+                        to display whether there's incomplete info on the record*/}
+                        <label className="handoff-checkbox">
+                            <input
+                                type="checkbox"
+                                checked={hasIncomplete}
+                                disabled
+                            />
+                            Patient Information Incomplete/Unknown
+                        </label>
+                    </div>
                 </div>
             </section>
+
+            {/*Adding the action button for handoff*/}
+            <div className="handoff-action">
+                <button 
+                    className="confirm-handoff-button"
+                    type="button"
+                    disabled={!selectedPatient|| !handoffConfirmed}
+                >Confirm Handoff</button>
+            </div>
         </div>
     );
 }
