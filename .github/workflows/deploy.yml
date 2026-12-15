@@ -1,4 +1,5 @@
-
+#Deployment stuff for github
+#Used to let the site deploy publicly
 name: Deploy Smart Ambulance Interface
 
 on:
