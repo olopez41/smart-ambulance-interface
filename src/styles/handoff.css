@@ -100,3 +100,55 @@
 
     width: 500px;
 }
+
+/* Handoff confirmation checkboxes */
+.handoff-confirmations {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.handoff-checkbox input {
+    cursor: pointer;
+    width: 18px;
+    accent-color: var(--primary);
+    height: 18px;
+}
+
+.handoff-checkbox {
+    gap: 10px;
+    display: flex;
+    font-size: 14px;
+    align-items: center;
+}
+
+.handoff-checkbox input:disabled {
+    cursor: not-allowed;
+}
+
+/* Handoff action button */
+.handoff-action {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.confirm-handoff-button {
+    color: #FFFFFF;
+    background-color: var(--primary);
+    border: none;
+    border-radius: 6px;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 24px;
+    cursor: pointer;
+}
+
+.confirm-handoff-button:hover:not(:disabled) {
+    filter: brightness(1.0);
+}
+
+.confirm-handoff-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
