@@ -67,6 +67,9 @@ function PatientHandoff({ patientRecords, onBack, onUpdate }) {
         setQuery('');
         setReceivingHospital('');
         setHandoffConfirmed(false);
+        
+        // Returns user back to dashboard after handoff is confirmed
+        onBack();
     
     }
 
