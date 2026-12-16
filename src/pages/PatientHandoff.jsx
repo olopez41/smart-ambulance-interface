@@ -5,7 +5,7 @@ import { ArrowLeft, Search } from 'lucide-react';
 
 
 // Hospital handoff page
-function PatientHandoff({ patientRecords, onBack, OnUpdate }) {
+function PatientHandoff({ patientRecords, onBack, onUpdate }) {
     //statevariables, same as used in Update Patient's search
     const [query, setQuery] = useState('')
     //selectedId is null because nothing should be selected on page load
@@ -42,6 +42,32 @@ function PatientHandoff({ patientRecords, onBack, OnUpdate }) {
     function displayField(field) {
         if (!field?.value)return 'Not Recorded';
         return field.status === 'uncertain'? `${field.value} (Unconfirmed)`:field.value;
+    }
+
+    //Function to handle the handoff confirmation
+    function handleConfirmHandoff() {
+        if (!selectedPatient || !receivingHospital || !handoffConfirmed) {
+            return;
+        }
+
+        const timeStamp = new Date().toISOString();
+
+        const updatedPatient = {
+            ...selectedPatient,
+            status: 'Handed Off',
+            receivingHospital: receivingHospital,
+            handoffTimestamp: timeStamp,
+            lastUpdated: timeStamp,
+            handoffConfirmed: true
+        };
+
+        onUpdate(updatedPatient);
+
+        setSelectedId(null);
+        setQuery('');
+        setReceivingHospital('');
+        setHandoffConfirmed(false);
+    
     }
 
     return (
@@ -100,6 +126,8 @@ function PatientHandoff({ patientRecords, onBack, OnUpdate }) {
                                     onChange={() => {
                                         setSelectedId(patient.id);
                                         setHandoffConfirmed(false);
+                                        //Reset receiving hospital selection when a new patient is selected
+                                        setReceivingHospital('');
                                     }}
                                 />
 
@@ -203,6 +231,7 @@ function PatientHandoff({ patientRecords, onBack, OnUpdate }) {
                     className="confirm-handoff-button"
                     type="button"
                     disabled={!selectedPatient|| !receivingHospital || !handoffConfirmed}
+                    onClick={handleConfirmHandoff}
                 >Confirm Handoff</button>
             </div>
         </div>
