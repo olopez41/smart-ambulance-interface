@@ -5,13 +5,15 @@ import { ArrowLeft, Search } from 'lucide-react';
 
 
 // Hospital handoff page
-function PatientHandoff({ patientRecords, onBack }) {
+function PatientHandoff({ patientRecords, onBack, OnUpdate }) {
     //statevariables, same as used in Update Patient's search
     const [query, setQuery] = useState('')
     //selectedId is null because nothing should be selected on page load
     const[selectedId, setSelectedId] = useState(null)
     //Handoff confirmation tracker
     const [handoffConfirmed, setHandoffConfirmed] =useState(false);
+    //Receiving hospital state
+    const [receivingHospital, setReceivingHospital] = useState('');
 
     //ONLY display active patients
     //Can't handoff patients that were already handed off
@@ -163,7 +165,7 @@ function PatientHandoff({ patientRecords, onBack }) {
 
                         <span>Receiving Hospital:</span>
 
-                        <select defaultValue="">
+                        <select value={receivingHospital} onChange={e => setReceivingHospital(e.target.value)}>
                             <option value="">Select Receiving Hospital</option>
                             <option value="Hospital A">Central Memorial Hospital</option>
                             <option value="Hospital B">City General Hospital</option>
@@ -200,7 +202,7 @@ function PatientHandoff({ patientRecords, onBack }) {
                 <button 
                     className="confirm-handoff-button"
                     type="button"
-                    disabled={!selectedPatient|| !handoffConfirmed}
+                    disabled={!selectedPatient|| !receivingHospital || !handoffConfirmed}
                 >Confirm Handoff</button>
             </div>
         </div>
