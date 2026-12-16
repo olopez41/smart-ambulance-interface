@@ -138,6 +138,7 @@ function App() {
                     <PatientHandoff
                         patientRecords={patientRecords}
                         onBack={() => setActivePage('dashboard')}
+                        onUpdate={handleUpdatePatient}
                     />
                 )}
 
