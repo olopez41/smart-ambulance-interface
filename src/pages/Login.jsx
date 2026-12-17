@@ -91,8 +91,8 @@ function Login({ onLogin }) {
                 </form>
 
                 <footer className="login-footer">
-                    <p>Authorized crew personnel only.</p>
-                    <p>Educational simulation — no real patient data.</p>
+                    <p>Simulated User Interface project</p>
+                    <p>Login Credentials found in the README.</p>
                 </footer>
 
             </section>
